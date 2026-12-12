@@ -1,0 +1,10 @@
+# Copy this file to `.dev.vars` for local Wrangler development (`wrangler dev --local`).
+# NEVER commit `.dev.vars` to version control.
+# For production deployment, set these via `wrangler secret put <NAME>`.
+
+JWT_SECRET="replace-with-at-least-32-bytes-cryptographic-random-secret-key"
+R2_ACCOUNT_ID="YOUR_CLOUDFLARE_ACCOUNT_ID"
+R2_ACCESS_KEY_ID="YOUR_R2_S3_API_ACCESS_KEY_ID"
+R2_SECRET_ACCESS_KEY="YOUR_R2_S3_API_SECRET_ACCESS_KEY"
+BOOTSTRAP_ADMIN_USERNAME="admin"
+BOOTSTRAP_ADMIN_PASSWORD="ChangeMeImmediately!2026"

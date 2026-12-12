@@ -1,0 +1,17 @@
+{
+  "Rules": [
+    {
+      "ID": "auto-expire-transfers-and-incomplete-multipart-24h",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": ""
+      },
+      "Expiration": {
+        "Days": 1
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 1
+      }
+    }
+  ]
+}

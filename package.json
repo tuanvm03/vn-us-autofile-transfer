@@ -1,0 +1,37 @@
+{
+  "name": "vn-us-file-transfer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-cost ($0/month) automated VN-to-US file transfer & management platform for 50 staff on Cloudflare Free Tier",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test:packages": "pnpm -r run test",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "test": "pnpm run test:packages && pnpm run test:e2e",
+    "db:migrate:local": "pnpm --filter @autofile/backend-api run db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @autofile/backend-api exec wrangler d1 migrations apply vn_us_autofile_db --remote",
+    "db:inspect:local": "pnpm --filter @autofile/backend-api run db:inspect:local",
+    "dev:api": "pnpm --filter @autofile/backend-api run dev",
+    "dev:desktop": "pnpm --filter @autofile/upload-desktop run dev",
+    "dev:receiver": "pnpm --filter @autofile/web-receiver run dev",
+    "dev:admin": "pnpm --filter @autofile/admin-dashboard run dev"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "electron",
+      "esbuild",
+      "sharp",
+      "workerd"
+    ]
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

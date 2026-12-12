@@ -1,0 +1,28 @@
+name = "vn-us-autofile-api"
+main = "src/index.ts"
+compatibility_date = "2025-02-04"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "*"
+R2_BUCKET_NAME = "vn-us-autofile-transit"
+
+# Cloudflare D1 Database (Free Tier)
+# Note: database_id uses a local-dev UUID placeholder. Replace with real UUID from
+# `npx wrangler d1 create vn_us_autofile_db` before running `wrangler deploy`.
+[[d1_databases]]
+binding = "DB"
+database_name = "vn_us_autofile_db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Cloudflare Durable Objects Realtime WebSocket Hub
+[durable_objects]
+bindings = [
+  { name = "TRANSFER_HUB", class_name = "TransferHubDO" }
+]
+
+# Cloudflare Free Tier requires SQLite-backed Durable Objects (`new_sqlite_classes`)
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TransferHubDO"]
